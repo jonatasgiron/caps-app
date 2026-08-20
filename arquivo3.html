@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SISTEMA CAPS</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="https://i.ibb.co/wFNFrkwN/image.png">
+  <meta name="theme-color" content="#1a365d">
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js');
+    }
+  </script>
+</head>
+<body>
+  <!-- Interface HTML do SISTEMA CAPS -->
+  <script>
+    const URL_API = "SUA_URL_DO_WEB_APP_APPS_SCRIPT";
+
+    async function executarLogin(usuario, senha) {
+      const res = await fetch(URL_API, {
+        method: "POST",
+        body: JSON.stringify({ tipoOperacao: "login", usuario: usuario, senha: senha })
+      });
+      const dados = await res.json();
+      console.log(dados);
+    }
+  </script>
+</body>
+</html>
